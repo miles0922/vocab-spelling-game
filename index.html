@@ -1,852 +1,835 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="zh-Hant">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2575.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000; min-height: 14.0px}
-    span.s1 {font-kerning: none}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KW2 & TH1 英文單字拼字互動練習</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --slot-bg: #f8fafc;
+      --tile-bg: #e0f2fe;
+      --tile-border: #7dd3fc;
+      --tile-text: #0369a1;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      padding: 24px;
+      align-self: flex-start;
+    }
+
+    h1, h2, h3 { margin: 0 0 12px 0; text-align: center; }
+    .subtitle { text-align: center; color: var(--muted); font-size: 0.95rem; margin-bottom: 22px; }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    label { font-weight: 600; font-size: 0.92rem; }
+
+    input[type="text"], input[type="url"], select {
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      background: #fff;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
+
+    .csv-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+    .csv-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .csv-row input { flex: 1; min-width: 220px; }
+    .status-msg { font-size: 0.85rem; margin-top: 6px; color: var(--muted); }
+
+    .btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+
+    .actions-center { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--border);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge { background: #eff6ff; color: var(--primary); padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; }
+    .badge-score { background: #f0fdf4; color: var(--success); }
+
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 780px) { .quiz-layout { grid-template-columns: 1fr; } }
+
+    .hint-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 2px solid #bfdbfe;
+      border-radius: 18px;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .hint-card:hover { border-color: var(--primary); }
+    .hint-meaning { font-size: 1.7rem; font-weight: 800; color: #1e3a8a; margin-bottom: 8px; }
+    .hint-category { font-size: 0.85rem; font-weight: 600; color: #3b82f6; background: rgba(255,255,255,0.85); padding: 4px 12px; border-radius: 999px; }
+    .hint-speak-tip { margin-top: 14px; font-size: 0.82rem; color: #1e40af; background: rgba(255,255,255,0.75); padding: 4px 10px; border-radius: 999px; }
+
+    /* Multi-word groups */
+    .word-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .word-group-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .word-group-box.done {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .pool-container, .slots-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .tile {
+      width: 44px;
+      height: 48px;
+      background: var(--tile-bg);
+      border: 2px solid var(--tile-border);
+      border-radius: 10px;
+      color: var(--tile-text);
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      box-shadow: 0 3px 0 #38bdf8;
+    }
+    .tile.used { opacity: 0.22; pointer-events: none; transform: scale(0.92); }
+
+    .slot {
+      width: 44px;
+      height: 50px;
+      border: 2.5px dashed #94a3b8;
+      border-radius: 10px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+    .slot.prefilled { border: none; background: transparent; width: 22px; color: var(--muted); }
+    .slot.filled { border-style: solid; border-color: var(--success); background: #dcfce7; color: #15803d; }
+    .slot.drag-over { border-color: var(--primary); background: #dbeafe; transform: scale(1.06); }
+    .slot.wrong { border-color: var(--danger); background: #fee2e2; color: var(--danger); animation: shake 0.35s ease-in-out; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    .bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1.5px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .float-feedback {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      background: rgba(22, 163, 74, 0.95);
+      color: #fff;
+      font-size: 2rem; font-weight: 900;
+      padding: 18px 34px; border-radius: 20px;
+      opacity: 0; pointer-events: none;
+      transition: all 0.25s ease; z-index: 100; text-align: center;
+    }
+    .float-feedback.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    .float-sub { font-size: 1rem; font-weight: 600; margin-top: 4px; }
+
+    .table-wrap { width: 100%; overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; color: var(--muted); }
+    .score-big { font-size: 3rem; font-weight: 900; color: var(--primary); text-align: center; }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.5); z-index: 200;
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; width: 100%; max-width: 780px; max-height: 85vh;
+      border-radius: 18px; padding: 20px; display: flex; flex-direction: column;
+    }
+    .modal-body { overflow-y: auto; flex: 1; margin: 12px 0; }
   </style>
 </head>
 <body>
-<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
-<p class="p1"><span class="s1">&lt;html lang="zh-Hant"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;head&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" /&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;title&gt;KW2 &amp; TH1 英文單字拼字互動練習&lt;/title&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;style&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>:root {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--bg: #f4f7fb;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--card: #ffffff;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--primary: #2563eb;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--primary-hover: #1d4ed8;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--success: #16a34a;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--danger: #dc2626;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--text: #1e293b;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--muted: #64748b;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--border: #e2e8f0;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--slot-bg: #f8fafc;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--tile-bg: #e0f2fe;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--tile-border: #7dd3fc;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--tile-text: #0369a1;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>body {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin: 0;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: var(--bg);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--text);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>min-height: 100vh;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 16px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.container {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 100%;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>max-width: 980px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: var(--card);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 20px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 24px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-self: flex-start;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>h1, h2, h3 { margin: 0 0 12px 0; text-align: center; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.subtitle { text-align: center; color: var(--muted); font-size: 0.95rem; margin-bottom: 22px; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.screen { display: none; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.screen.active { display: block; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.form-grid {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: grid;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 14px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-bottom: 18px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.form-group { display: flex; flex-direction: column; gap: 6px; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>label { font-weight: 600; font-size: 0.92rem; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>input[type="text"], input[type="url"], select {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 10px 12px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1.5px solid var(--border);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 10px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 1rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: #fff;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>outline: none;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>input:focus, select:focus { border-color: var(--primary); }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.csv-box {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: #f8fafc;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 12px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 14px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-bottom: 18px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.csv-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.csv-row input { flex: 1; min-width: 220px; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.status-msg { font-size: 0.85rem; margin-top: 6px; color: var(--muted); }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 10px 18px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: none;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 10px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 0.98rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 600;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>cursor: pointer;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: inline-flex;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 6px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn:active { transform: scale(0.97); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn-primary { background: var(--primary); color: #fff; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn-primary:hover { background: var(--primary-hover); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn-secondary { background: #e2e8f0; color: var(--text); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn-success { background: var(--success); color: #fff; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn-danger { background: #fee2e2; color: var(--danger); }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.actions-center { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.top-bar {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: space-between;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-bottom: 18px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding-bottom: 12px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-bottom: 1.5px solid var(--border);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 8px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.badge { background: #eff6ff; color: var(--primary); padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.badge-score { background: #f0fdf4; color: var(--success); }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.quiz-layout {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: grid;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>grid-template-columns: 260px 1fr;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 22px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: start;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@media (max-width: 780px) { .quiz-layout { grid-template-columns: 1fr; } }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.hint-card {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 2px solid #bfdbfe;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 18px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>min-height: 230px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>flex-direction: column;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 18px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-align: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>cursor: pointer;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.hint-card:hover { border-color: var(--primary); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.hint-meaning { font-size: 1.7rem; font-weight: 800; color: #1e3a8a; margin-bottom: 8px; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.hint-category { font-size: 0.85rem; font-weight: 600; color: #3b82f6; background: rgba(255,255,255,0.85); padding: 4px 12px; border-radius: 999px; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.hint-speak-tip { margin-top: 14px; font-size: 0.82rem; color: #1e40af; background: rgba(255,255,255,0.75); padding: 4px 10px; border-radius: 999px; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* Multi-word groups */</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.word-groups {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>flex-direction: column;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 16px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.word-group-box {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: #f8fafc;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1.5px solid var(--border);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 16px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 14px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>flex-direction: column;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 10px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.word-group-box.done {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-color: #86efac;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: #f0fdf4;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.pool-container, .slots-container {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 7px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.tile {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 44px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>height: 48px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: var(--tile-bg);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 2px solid var(--tile-border);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 10px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--tile-text);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 1.35rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 800;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>cursor: grab;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>box-shadow: 0 3px 0 #38bdf8;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.tile.used { opacity: 0.22; pointer-events: none; transform: scale(0.92); }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.slot {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 44px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>height: 50px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 2.5px dashed #94a3b8;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 10px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: #fff;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 1.4rem;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: 800;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.slot.prefilled { border: none; background: transparent; width: 22px; color: var(--muted); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.slot.filled { border-style: solid; border-color: var(--success); background: #dcfce7; color: #15803d; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.slot.drag-over { border-color: var(--primary); background: #dbeafe; transform: scale(1.06); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.slot.wrong { border-color: var(--danger); background: #fee2e2; color: var(--danger); animation: shake 0.35s ease-in-out; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@keyframes shake {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>0%, 100% { transform: translateX(0); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>25% { transform: translateX(-6px); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>50% { transform: translateX(6px); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>75% { transform: translateX(-4px); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.bottom-bar {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: space-between;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-top: 22px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding-top: 14px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-top: 1.5px solid var(--border);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 10px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.float-feedback {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>position: fixed;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>top: 50%; left: 50%;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>transform: translate(-50%, -50%) scale(0.5);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(22, 163, 74, 0.95);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: #fff;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 2rem; font-weight: 900;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 18px 34px; border-radius: 20px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>opacity: 0; pointer-events: none;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>transition: all 0.25s ease; z-index: 100; text-align: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.float-feedback.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.float-sub { font-size: 1rem; font-weight: 600; margin-top: 4px; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.table-wrap { width: 100%; overflow-x: auto; margin-top: 12px; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>th { background: #f8fafc; color: var(--muted); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.score-big { font-size: 3rem; font-weight: 900; color: var(--primary); text-align: center; }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.modal-backdrop {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: none; position: fixed; inset: 0;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: rgba(15, 23, 42, 0.5); z-index: 200;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center; justify-content: center; padding: 16px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.modal-backdrop.open { display: flex; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.modal {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: #fff; width: 100%; max-width: 780px; max-height: 85vh;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 18px; padding: 20px; display: flex; flex-direction: column;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.modal-body { overflow-y: auto; flex: 1; margin: 12px 0; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
-<p class="p1"><span class="s1">&lt;body&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="container"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- 首頁 --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="startScreen" class="screen active"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h1&gt;英文單字拼字互動練習&lt;/h1&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;p class="subtitle"&gt;支援 KW2（16 小類）與 TH1（9 小類）雙層分類、多字分組拆拼與成績紀錄&lt;/p&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="form-grid"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;label for="playerNameInput"&gt;挑戰者名稱&lt;/label&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;input type="text" id="playerNameInput" placeholder="例如：小明" /&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;label for="groupSelect"&gt;選擇大類&lt;/label&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;select id="groupSelect"&gt;&lt;/select&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;label for="categorySelect"&gt;選擇小類&lt;/label&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;select id="categorySelect"&gt;&lt;/select&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;label for="countSelect"&gt;選擇題數&lt;/label&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;select id="countSelect"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;option value="10"&gt;10 題（每題 10 分）&lt;/option&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;option value="20"&gt;20 題（每題 5 分）&lt;/option&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;option value="all"&gt;全部題目&lt;/option&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/select&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="csv-box"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;label for="csvUrlInput"&gt;Google Sheets CSV 題庫網址（選填，需含 id,group,category,word,meaning,image_url,audio_url）&lt;/label&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="csv-row"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;input type="url" id="csvUrlInput" placeholder="貼上發布到網路的 .csv 網址..." /&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button class="btn btn-secondary" id="loadCsvBtn"&gt;載入題庫&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button class="btn btn-secondary" id="resetDefaultBtn"&gt;重設內建&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="csvStatus" class="status-msg"&gt;目前使用：內建題庫（KW2 + TH1）&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="actions-center"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-primary" id="startBtn"&gt;開始測驗&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-secondary" id="openHistoryBtnStart"&gt;查看成績紀錄&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- 作答頁 --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="quizScreen" class="screen"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="top-bar"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="badge" id="progressBadge"&gt;第 1 題・共 10 題&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="badge badge-score" id="scoreBadge"&gt;得分：0 / 100&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="badge" id="playerBadge"&gt;挑戰者：訪客&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="quiz-layout"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="hint-card" id="hintCard" title="點擊重新發音"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div id="hintContent"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="hint-speak-tip"&gt;🔊 點擊卡片重新發音&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="word-groups" id="wordGroupsContainer"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div id="mistakeInfo" style="margin-top:10px; font-size:0.92rem; color:var(--muted); min-height:22px; text-align:center;"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="bottom-bar"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-secondary" id="backHomeBtn"&gt;回首頁&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div style="display:flex; gap:8px;"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button class="btn btn-secondary" id="speakBtn"&gt;🔊 再聽一次&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button class="btn btn-secondary" id="fullscreenBtn"&gt;⛶ 全螢幕&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- 結算頁 --&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="resultScreen" class="screen"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h2&gt;測驗完成！&lt;/h2&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="score-big" id="finalScoreText"&gt;100 分&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;p class="subtitle" id="resultMetaText"&gt;&lt;/p&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="actions-center"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-primary" id="retryBtn"&gt;再測一次&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-secondary" id="homeFromResultBtn"&gt;回首頁&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-secondary" id="openHistoryBtnResult"&gt;查看成績紀錄&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h3 style="margin-top:22px; text-align:left;"&gt;本回合明細&lt;/h3&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="table-wrap"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;table&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;thead&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;tr&gt;&lt;th&gt;#&lt;/th&gt;&lt;th&gt;單字／片語&lt;/th&gt;&lt;th&gt;中文&lt;/th&gt;&lt;th&gt;錯誤次數&lt;/th&gt;&lt;th&gt;得分&lt;/th&gt;&lt;/tr&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/thead&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;tbody id="resultTableBody"&gt;&lt;/tbody&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/table&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div id="floatFeedback" class="float-feedback"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="floatScore"&gt;+10 分&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="float-sub" id="floatWord"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div id="historyModal" class="modal-backdrop"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="modal"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div style="display:flex; justify-content:space-between; align-items:center;"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h2 style="margin:0;"&gt;成績紀錄&lt;/h2&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-secondary" id="closeHistoryBtn" style="padding:6px 12px;"&gt;關閉&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="modal-body"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="table-wrap"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;table&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;thead&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;tr&gt;&lt;th&gt;日期時間&lt;/th&gt;&lt;th&gt;名稱&lt;/th&gt;&lt;th&gt;分類&lt;/th&gt;&lt;th&gt;題數&lt;/th&gt;&lt;th&gt;分數&lt;/th&gt;&lt;/tr&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/thead&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;tbody id="historyTableBody"&gt;&lt;/tbody&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/table&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-danger" id="clearHistoryBtn"&gt;清除所有紀錄&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-success" id="exportHistoryBtn"&gt;匯出 CSV&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// 內建題庫：KW2（原 16 小類）+ TH1（Unit 1～Unit 9）</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const KW2_VOCAB = [</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["T001","Things","ball","球"],["T002","Things","basketball","籃球"],["T003","Things","bed","床"],["T004","Things","block","積木"],["T005","Things","board","板子"],["T006","Things","book","書"],["T007","Things","book bag","書包"],["T008","Things","CD player","CD 隨身聽／音響"],["T009","Things","chair","椅子"],["T010","Things","clock","時鐘"],["T011","Things","computer","電腦"],["T012","Things","crayon","蠟筆"],["T013","Things","desk","書桌"],["T014","Things","doll","娃娃"],["T015","Things","eraser","橡皮擦"],["T016","Things","kite","風箏"],["T017","Things","marker","麥克筆／奇異筆"],["T018","Things","notebook","筆記本"],["T019","Things","pen","原子筆"],["T020","Things","pencil","鉛筆"],["T021","Things","pencil box","鉛筆盒"],["T022","Things","phone","電話"],["T023","Things","telephone","電話"],["T024","Things","poster","海報"],["T025","Things","puzzle","拼圖"],["T026","Things","robot","機器人"],["T027","Things","ruler","尺"],["T028","Things","table","桌子"],["T029","Things","toy car","玩具車"],["T030","Things","TV","電視"],["T031","Things","television","電視"],["T032","Things","yo-yo","溜溜球"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["A001","Animals","bear","熊"],["A002","Animals","bird","鳥"],["A003","Animals","cat","貓"],["A004","Animals","chicken","雞"],["A005","Animals","cow","乳牛"],["A006","Animals","dog","狗"],["A007","Animals","duck","鴨子"],["A008","Animals","elephant","大象"],["A009","Animals","fox","狐狸"],["A010","Animals","frog","青蛙"],["A011","Animals","goat","山羊"],["A012","Animals","goose","鵝"],["A013","Animals","hippo","河馬"],["A014","Animals","horse","馬"],["A015","Animals","koala","無尾熊"],["A016","Animals","lion","獅子"],["A017","Animals","panda","熊貓"],["A018","Animals","pig","豬"],["A019","Animals","rabbit","兔子"],["A020","Animals","rat","老鼠"],["A021","Animals","snake","蛇"],["A022","Animals","tiger","老虎"],["A023","Animals","turtle","烏龜"],["A024","Animals","zebra","斑馬"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["B001","Body","arm","手臂"],["B002","Body","ear","耳朵"],["B003","Body","eye","眼睛"],["B004","Body","hand","手"],["B005","Body","head","頭"],["B006","Body","leg","腿"],["B007","Body","mouth","嘴巴"],["B008","Body","nose","鼻子"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["J001","Jobs","artist","藝術家／畫家"],["J002","Jobs","bus driver","公車司機"],["J003","Jobs","cook","廚師"],["J004","Jobs","doctor","醫生"],["J005","Jobs","farmer","農夫"],["J006","Jobs","nurse","護理師／護士"],["J007","Jobs","student","學生"],["J008","Jobs","teacher","老師"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["C001","Clothes","jacket","外套"],["C002","Clothes","pants","長褲"],["C003","Clothes","shirt","襯衫"],["C004","Clothes","shoe","鞋子"],["C005","Clothes","shorts","短褲"],["C006","Clothes","skirt","裙子"],["C007","Clothes","sock","襪子"],["C008","Clothes","T-shirt","T恤"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["F001","Fruit","apple","蘋果"],["F002","Fruit","banana","香蕉"],["F003","Fruit","grape","葡萄"],["F004","Fruit","guava","芭樂"],["F005","Fruit","orange","柳橙／橘子"],["F006","Fruit","pear","水梨"],["F007","Fruit","pineapple","鳳梨"],["F008","Fruit","watermelon","西瓜"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["FM001","Family","aunt","阿姨／姑姑／伯母／嬸嬸"],["FM002","Family","brother","兄弟"],["FM003","Family","dad","爸爸"],["FM004","Family","father","父親"],["FM005","Family","grandma","奶奶／外婆"],["FM006","Family","grandpa","爺爺／外公"],["FM007","Family","mom","媽媽"],["FM008","Family","mother","母親"],["FM009","Family","sister","姊妹"],["FM010","Family","uncle","叔叔／伯父／舅舅"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["N001","Nature","cloud","雲"],["N002","Nature","flower","花"],["N003","Nature","mountain","山"],["N004","Nature","pond","池塘"],["N005","Nature","river","河流"],["N006","Nature","rock","石頭"],["N007","Nature","tree","樹"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["P001","Places","farm","農場"],["P002","Places","home","家"],["P003","Places","hospital","醫院"],["P004","Places","market","市場"],["P005","Places","park","公園"],["P006","Places","school","學校"],["P007","Places","toy shop","玩具店"],["P008","Places","zoo","動物園"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["R001","Rooms","bathroom","浴室"],["R002","Rooms","bedroom","臥室"],["R003","Rooms","dining room","餐廳"],["R004","Rooms","garden","花園"],["R005","Rooms","kitchen","廚房"],["R006","Rooms","living room","客廳"],["R007","Rooms","study","書房"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["AP001","Appearance","big","大的"],["AP002","Appearance","cool","酷的／涼爽的"],["AP003","Appearance","cute","可愛的"],["AP004","Appearance","fat","胖的"],["AP005","Appearance","heavy","重的"],["AP006","Appearance","light","輕的／明亮的"],["AP007","Appearance","long","長的"],["AP008","Appearance","new","新的"],["AP009","Appearance","old","舊的／老的"],["AP010","Appearance","pretty","漂亮的"],["AP011","Appearance","short","矮的／短的"],["AP012","Appearance","small","小的"],["AP013","Appearance","strong","強壯的"],["AP014","Appearance","tall","高的"],["AP015","Appearance","thin","瘦的／薄的"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["FL001","Feelings","angry","生氣的"],["FL002","Feelings","full","飽的"],["FL003","Feelings","happy","開心的"],["FL004","Feelings","hungry","餓的"],["FL005","Feelings","sad","難過的"],["FL006","Feelings","sick","生病的"],["FL007","Feelings","thirsty","口渴的"],["FL008","Feelings","tired","累的"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["CL001","Colors","black","黑色"],["CL002","Colors","blue","藍色"],["CL003","Colors","brown","棕色"],["CL004","Colors","gray","灰色"],["CL005","Colors","green","綠色"],["CL006","Colors","orange","橘色"],["CL007","Colors","pink","粉紅色"],["CL008","Colors","purple","紫色"],["CL009","Colors","red","紅色"],["CL010","Colors","white","白色"],["CL011","Colors","yellow","黃色"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["V001","Verbs","dance","跳舞"],["V002","Verbs","draw","畫畫"],["V003","Verbs","fly","飛"],["V004","Verbs","like","喜歡"],["V005","Verbs","play","玩"],["V006","Verbs","read","閱讀"],["V007","Verbs","see","看見"],["V008","Verbs","sing","唱歌"],["V009","Verbs","swim","游泳"],["V010","Verbs","touch","觸摸"],["V011","Verbs","write","寫字"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["PR001","Preposition","by","在……旁邊／搭乘"],["PR002","Preposition","in","在……裡面"],["PR003","Preposition","on","在……上面"],["PR004","Preposition","under","在……下面"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["AX001","Auxiliary","can","能夠／會"],["AX002","Auxiliary","do","做／助動詞"]</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>].map(([id, category, word, meaning]) =&gt; ({ id, group: "KW2", category, word, meaning, image_url: "", audio_url: "" }));</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const TH1_VOCAB = [</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["TH1_U1_01","Unit 1","dance","跳舞"],["TH1_U1_02","Unit 1","help me","幫助我"],["TH1_U1_03","Unit 1","hop","向前跳"],["TH1_U1_04","Unit 1","build a house","蓋房子"],["TH1_U1_05","Unit 1","skip","蹦蹦跳跳地走路"],["TH1_U1_06","Unit 1","read a book","看書"],["TH1_U1_07","Unit 1","walk","走路"],["TH1_U1_08","Unit 1","play tag","玩捉人遊戲"],["TH1_U1_09","Unit 1","sing","唱歌"],["TH1_U1_10","Unit 1","write your name","寫你的名字"],["TH1_U1_11","Unit 1","run","跑"],["TH1_U1_12","Unit 1","draw a fish","畫一條魚"],["TH1_U1_13","Unit 1","jump","跳躍"],["TH1_U1_14","Unit 1","climb a tree","爬樹"],["TH1_U1_15","Unit 1","swim","游泳"],["TH1_U1_16","Unit 1","fly a kite","放風箏"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["TH1_U2_01","Unit 2","pencil box","鉛筆盒"],["TH1_U2_02","Unit 2","on the desk","在書桌上"],["TH1_U2_03","Unit 2","homework","回家作業"],["TH1_U2_04","Unit 2","under the chair","在椅子下"],["TH1_U2_05","Unit 2","marker","彩色筆"],["TH1_U2_06","Unit 2","in my book bag","在我的書包裡"],["TH1_U2_07","Unit 2","pencil","鉛筆"],["TH1_U2_08","Unit 2","under the bed","在床下"],["TH1_U2_09","Unit 2","boy","男孩"],["TH1_U2_10","Unit 2","at home","在家裡"],["TH1_U2_11","Unit 2","at school","在學校"],["TH1_U2_12","Unit 2","teacher","老師"],["TH1_U2_13","Unit 2","in the park","在公園裡"],["TH1_U2_14","Unit 2","eraser","橡皮擦"],["TH1_U2_15","Unit 2","girl","女孩"],["TH1_U2_16","Unit 2","on the floor","在地板上"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["TH1_U3_01","Unit 3","geckos","壁虎"],["TH1_U3_02","Unit 3","the slow turtles","慢的烏龜"],["TH1_U3_03","Unit 3","snakes","蛇"],["TH1_U3_04","Unit 3","the ugly dogs","醜的狗"],["TH1_U3_05","Unit 3","ducks","鴨子"],["TH1_U3_06","Unit 3","the quick foxes","動作快的狐狸"],["TH1_U3_07","Unit 3","lions","獅子"],["TH1_U3_08","Unit 3","the fat rabbits","胖的兔子"],["TH1_U3_09","Unit 3","birds","鳥"],["TH1_U3_10","Unit 3","the thin monkeys","瘦的猴子"],["TH1_U3_11","Unit 3","frogs","青蛙"],["TH1_U3_12","Unit 3","the clean cats","乾淨的貓"],["TH1_U3_13","Unit 3","bees","蜜蜂"],["TH1_U3_14","Unit 3","the cute mice","可愛的老鼠"],["TH1_U3_15","Unit 3","the cute mouse","可愛的老鼠"],["TH1_U3_16","Unit 3","zebras","斑馬"],["TH1_U3_17","Unit 3","the dirty pigs","髒兮兮的豬"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["TH1_U4_01","Unit 4","mad","生氣的"],["TH1_U4_02","Unit 4","scared","害怕的"],["TH1_U4_03","Unit 4","brave","勇敢的"],["TH1_U4_04","Unit 4","strong","強壯的"],["TH1_U4_05","Unit 4","the tired teacher","疲倦的老師"],["TH1_U4_06","Unit 4","the tall girl","高的女孩"],["TH1_U4_07","Unit 4","the handsome man","英俊的男人"],["TH1_U4_08","Unit 4","the big student","身材高大的學生"],["TH1_U4_09","Unit 4","sick","生病的"],["TH1_U4_10","Unit 4","the pretty woman","漂亮的女人"],["TH1_U4_11","Unit 4","hungry","餓的"],["TH1_U4_12","Unit 4","the little kid","小孩"],["TH1_U4_13","Unit 4","smart","聰明的"],["TH1_U4_14","Unit 4","the short boy","矮的男孩"],["TH1_U4_15","Unit 4","sad","傷心的"],["TH1_U4_16","Unit 4","the happy baby","開心的嬰兒"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["TH1_U5_01","Unit 5","do your homework","做作業"],["TH1_U5_02","Unit 5","in the morning","在早上"],["TH1_U5_03","Unit 5","take a nap","打盹／小睡"],["TH1_U5_04","Unit 5","in the afternoon","在下午"],["TH1_U5_05","Unit 5","drink juice","喝果汁"],["TH1_U5_06","Unit 5","sweep the floor","掃地"],["TH1_U5_07","Unit 5","play video games","玩電視遊樂器"],["TH1_U5_08","Unit 5","at night","在夜晚"],["TH1_U5_09","Unit 5","eat fruit","吃水果"],["TH1_U5_10","Unit 5","watch TV","看電視"],["TH1_U5_11","Unit 5","take a shower","淋浴"],["TH1_U5_12","Unit 5","go to school","去上學"],["TH1_U5_13","Unit 5","wash your face","洗臉"],["TH1_U5_14","Unit 5","study English","唸英文"],["TH1_U5_15","Unit 5","brush your teeth","刷牙"],["TH1_U5_16","Unit 5","clean your room","打掃房間"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["TH1_U6_01","Unit 6","an orange","一個柳橙"],["TH1_U6_02","Unit 6","a wax apple","一個蓮霧"],["TH1_U6_03","Unit 6","a papaya","一個木瓜"],["TH1_U6_04","Unit 6","a mango","一個芒果"],["TH1_U6_05","Unit 6","an apple","一個蘋果"],["TH1_U6_06","Unit 6","some grapes","一些葡萄"],["TH1_U6_07","Unit 6","a pear","一個西洋梨"],["TH1_U6_08","Unit 6","a pineapple","一個鳳梨"],["TH1_U6_09","Unit 6","a watermelon","一個西瓜"],["TH1_U6_10","Unit 6","some strawberries","一些草莓"],["TH1_U6_11","Unit 6","a banana","一根香蕉"],["TH1_U6_12","Unit 6","a star fruit","一個楊桃"],["TH1_U6_13","Unit 6","a guava","一個芭樂"],["TH1_U6_14","Unit 6","a lemon","一個檸檬"],["TH1_U6_15","Unit 6","a peach","一個桃子"],["TH1_U6_16","Unit 6","a Chinese pear","一個水梨"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["TH1_U7_01","Unit 7","in the bookstore","在書店"],["TH1_U7_02","Unit 7","in the pet shop","在寵物店"],["TH1_U7_03","Unit 7","at the temple","在寺廟"],["TH1_U7_04","Unit 7","on the playground","在操場上"],["TH1_U7_05","Unit 7","rulers","尺"],["TH1_U7_06","Unit 7","spiders","蜘蛛"],["TH1_U7_07","Unit 7","candles","蠟燭"],["TH1_U7_08","Unit 7","jump ropes","跳繩"],["TH1_U7_09","Unit 7","boats","船"],["TH1_U7_10","Unit 7","balls","球"],["TH1_U7_11","Unit 7","flowers","花"],["TH1_U7_12","Unit 7","beetles","甲蟲"],["TH1_U7_13","Unit 7","in the swimming pool","在游泳池"],["TH1_U7_14","Unit 7","at the market","在市場"],["TH1_U7_15","Unit 7","on the sports field","在運動場上"],["TH1_U7_16","Unit 7","in the toy shop","在玩具店"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["TH1_U8_01","Unit 8","play cards","玩撲克牌"],["TH1_U8_02","Unit 8","play Go","下圍棋"],["TH1_U8_03","Unit 8","sing a song","唱歌"],["TH1_U8_04","Unit 8","paint a picture","畫圖"],["TH1_U8_05","Unit 8","Tuesday","星期二"],["TH1_U8_06","Unit 8","Thursday","星期四"],["TH1_U8_07","Unit 8","Friday","星期五"],["TH1_U8_08","Unit 8","every day","每天"],["TH1_U8_09","Unit 8","play the recorder","吹直笛"],["TH1_U8_10","Unit 8","ride a bicycle","騎腳踏車"],["TH1_U8_11","Unit 8","speak English","說英語"],["TH1_U8_12","Unit 8","do a magic trick","變魔術"],["TH1_U8_13","Unit 8","Sunday","星期天"],["TH1_U8_14","Unit 8","Monday","星期一"],["TH1_U8_15","Unit 8","Wednesday","星期三"],["TH1_U8_16","Unit 8","Saturday","星期六"],</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>["TH1_U9_01","Unit 9","old","舊的／老的"],["TH1_U9_02","Unit 9","purple","紫色的"],["TH1_U9_03","Unit 9","green","綠色的"],["TH1_U9_04","Unit 9","white","白色的"],["TH1_U9_05","Unit 9","red","紅色的"],["TH1_U9_06","Unit 9","black","黑色的"],["TH1_U9_07","Unit 9","blue","藍色的"],["TH1_U9_08","Unit 9","gray","灰色的"],["TH1_U9_09","Unit 9","color","顏色"],["TH1_U9_10","Unit 9","brown","棕色的"],["TH1_U9_11","Unit 9","orange","橘色的"],["TH1_U9_12","Unit 9","silver","銀色的"],["TH1_U9_13","Unit 9","new","新的"],["TH1_U9_14","Unit 9","pink","粉紅色的"],["TH1_U9_15","Unit 9","yellow","黃色的"],["TH1_U9_16","Unit 9","gold","金色的"]</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>].map(([id, category, word, meaning]) =&gt; ({ id, group: "TH1", category, word, meaning, image_url: "", audio_url: "" }));</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const DEFAULT_VOCAB = [...KW2_VOCAB, ...TH1_VOCAB];</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const STORAGE_CSV_KEY = "spelling_game_csv_url";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const STORAGE_NAME_KEY = "spelling_game_player_name";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const STORAGE_HISTORY_KEY = "spelling_game_history_v1";</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let vocabList = [...DEFAULT_VOCAB];</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let quizItems = [];</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let currentIndex = 0;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let totalScore = 0;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let maxScorePerQuestion = 10;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let currentMistakes = 0;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let roundResults = [];</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let currentPlayerName = "訪客";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let currentCategoryLabel = "全部";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let draggedTileId = null;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const startScreen = document.getElementById("startScreen");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const quizScreen = document.getElementById("quizScreen");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const resultScreen = document.getElementById("resultScreen");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const playerNameInput = document.getElementById("playerNameInput");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const groupSelect = document.getElementById("groupSelect");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const categorySelect = document.getElementById("categorySelect");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const countSelect = document.getElementById("countSelect");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const csvUrlInput = document.getElementById("csvUrlInput");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const csvStatus = document.getElementById("csvStatus");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const hintCard = document.getElementById("hintCard");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const hintContent = document.getElementById("hintContent");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const wordGroupsContainer = document.getElementById("wordGroupsContainer");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const mistakeInfo = document.getElementById("mistakeInfo");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const historyModal = document.getElementById("historyModal");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const historyTableBody = document.getElementById("historyTableBody");</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function init() {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const savedName = localStorage.getItem(STORAGE_NAME_KEY);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (savedName) playerNameInput.value = savedName;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const savedUrl = localStorage.getItem(STORAGE_CSV_KEY);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (savedUrl) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>csvUrlInput.value = savedUrl;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>loadCsvFromUrl(savedUrl);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>} else {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>populateGroupAndCategories();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function populateGroupAndCategories() {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const groups = Array.from(new Set(vocabList.map(v =&gt; v.group || "未分類")));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>groupSelect.innerHTML = `&lt;option value="ALL"&gt;全部大類（${vocabList.length} 題）&lt;/option&gt;`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>groups.forEach(g =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const cnt = vocabList.filter(v =&gt; (v.group || "未分類") === g).length;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>groupSelect.innerHTML += `&lt;option value="${g}"&gt;${g}（${cnt} 題）&lt;/option&gt;`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>populateCategories();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function populateCategories() {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const g = groupSelect.value;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const pool = g === "ALL" ? vocabList : vocabList.filter(v =&gt; (v.group || "未分類") === g);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const cats = Array.from(new Set(pool.map(v =&gt; v.category).filter(Boolean)));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>categorySelect.innerHTML = `&lt;option value="ALL"&gt;全部小類（${pool.length} 題）&lt;/option&gt;`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>cats.forEach(c =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const cnt = pool.filter(v =&gt; v.category === c).length;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>categorySelect.innerHTML += `&lt;option value="${c}"&gt;${c}（${cnt} 題）&lt;/option&gt;`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function parseCSV(text) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const rows = [];</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>let row = [], cell = "", inQuotes = false;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>for (let i = 0; i &lt; text.length; i++) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const ch = text[i], next = text[i + 1];</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (ch === '"' &amp;&amp; inQuotes &amp;&amp; next === '"') { cell += '"'; i++; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>else if (ch === '"') { inQuotes = !inQuotes; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>else if (ch === ',' &amp;&amp; !inQuotes) { row.push(cell.trim()); cell = ""; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>else if ((ch === '\r' || ch === '\n') &amp;&amp; !inQuotes) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (ch === '\r' &amp;&amp; next === '\n') i++;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>row.push(cell.trim());</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (row.some(c =&gt; c !== "")) rows.push(row);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>row = []; cell = "";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} else { cell += ch; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (cell.length || row.length) { row.push(cell.trim()); if (row.some(c =&gt; c !== "")) rows.push(row); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (rows.length &lt; 2) return [];</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const headers = rows[0].map(h =&gt; h.toLowerCase());</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return rows.slice(1).map((r, idx) =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const o = {};</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>headers.forEach((h, i) =&gt; o[h] = r[i] || "");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>id: o.id || `C${idx + 1}`,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>group: o.group || "未分類",</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>category: o.category || "未分類",</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>word: (o.word || "").trim(),</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>meaning: o.meaning || "",</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>image_url: o.image_url || "",</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>audio_url: o.audio_url || ""</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>};</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}).filter(v =&gt; v.word !== "");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>async function loadCsvFromUrl(url) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>csvStatus.textContent = "載入題庫中...";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>try {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const res = await fetch(url);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!res.ok) throw new Error("網路回應異常");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const parsed = parseCSV(await res.text());</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!parsed.length) throw new Error("CSV 無有效單字");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>vocabList = parsed;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>localStorage.setItem(STORAGE_CSV_KEY, url);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>populateGroupAndCategories();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>csvStatus.textContent = `已載入外部題庫（共 ${vocabList.length} 筆單字）`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>} catch (err) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>csvStatus.textContent = `載入失敗，已改用內建題庫（${err.message}）`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>vocabList = [...DEFAULT_VOCAB];</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>populateGroupAndCategories();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function showScreen(screen) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>[startScreen, quizScreen, resultScreen].forEach(s =&gt; s.classList.remove("active"));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>screen.classList.add("active");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function shuffle(arr) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const a = [...arr];</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>for (let i = a.length - 1; i &gt; 0; i--) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const j = Math.floor(Math.random() * (i + 1));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>[a[i], a[j]] = [a[j], a[i]];</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return a;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function speakCurrentWord() {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const item = quizItems[currentIndex];</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (!item) return;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (item.audio_url) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>new Audio(item.audio_url).play().catch(() =&gt; ttsSpeak(item.word));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>} else {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ttsSpeak(item.word);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function ttsSpeak(word) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (!("speechSynthesis" in window)) return;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>window.speechSynthesis.cancel();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const u = new SpeechSynthesisUtterance(word);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>u.lang = "en-US";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>u.rate = 0.9;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>window.speechSynthesis.speak(u);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function startQuiz() {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>currentPlayerName = playerNameInput.value.trim() || "訪客";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>localStorage.setItem(STORAGE_NAME_KEY, currentPlayerName);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const g = groupSelect.value;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const c = categorySelect.value;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>let pool = vocabList.filter(v =&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>(g === "ALL" || (v.group || "未分類") === g) &amp;&amp;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>(c === "ALL" || v.category === c)</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (!pool.length) return alert("此分類沒有題目！");</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>currentCategoryLabel = g === "ALL"</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>? (c === "ALL" ? "全部" : c)</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>: (c === "ALL" ? `${g} / 全部` : `${g} / ${c}`);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>pool = shuffle(pool);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const countVal = countSelect.value;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (countVal !== "all") pool = pool.slice(0, Math.min(parseInt(countVal, 10), pool.length));</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>quizItems = pool;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>currentIndex = 0;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>totalScore = 0;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>maxScorePerQuestion = 100 / quizItems.length;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>roundResults = [];</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById("playerBadge").textContent = `挑戰者：${currentPlayerName}`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>showScreen(quizScreen);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>renderQuestion();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function renderQuestion() {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const item = quizItems[currentIndex];</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>currentMistakes = 0;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById("progressBadge").textContent = `第 ${currentIndex + 1} 題・共 ${quizItems.length} 題`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById("scoreBadge").textContent = `得分：${formatScore(totalScore)} / 100`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>mistakeInfo.textContent = "";</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>hintContent.innerHTML = item.image_url</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>? `&lt;img src="${item.image_url}" alt="${item.meaning}" style="max-width:100%;max-height:190px;border-radius:12px;" /&gt;`</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>: `&lt;div class="hint-meaning"&gt;${item.meaning || "（聽音拼字）"}&lt;/div&gt;&lt;div class="hint-category"&gt;${item.group}・${item.category}&lt;/div&gt;`;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// 依空白拆成多組單字（例如 2 個字或 3 個字各自獨立拆選）</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const words = item.word.trim().split(/\s+/);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>wordGroupsContainer.innerHTML = "";</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>words.forEach((w, gIdx) =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const box = document.createElement("div");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>box.className = "word-group-box";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>box.dataset.groupIndex = gIdx;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const pool = document.createElement("div");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>pool.className = "pool-container";</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const slots = document.createElement("div");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>slots.className = "slots-container";</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const playable = [];</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>[...w].forEach((ch, idx) =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const slot = document.createElement("div");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>slot.className = "slot";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>slot.dataset.expected = ch.toLowerCase();</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (ch === "-") {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>slot.classList.add("prefilled", "filled");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>slot.textContent = "-";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>} else {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>playable.push({ id: `t_${currentIndex}_${gIdx}_${idx}`, char: ch.toLowerCase() });</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>slot.addEventListener("dragover", e =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>if (!slot.classList.contains("filled")) { e.preventDefault(); slot.classList.add("drag-over"); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>slot.addEventListener("dragleave", () =&gt; slot.classList.remove("drag-over"));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>slot.addEventListener("drop", e =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>e.preventDefault();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>slot.classList.remove("drag-over");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>const tileId = e.dataTransfer.getData("text/plain") || draggedTileId;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>if (tileId) attemptPlaceTile(tileId, slot, box);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>slots.appendChild(slot);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>shuffle(playable).forEach(t =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const tile = document.createElement("div");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>tile.className = "tile";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>tile.id = t.id;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>tile.textContent = t.char;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>tile.draggable = true;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>tile.addEventListener("dragstart", e =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>draggedTileId = t.id;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>e.dataTransfer.setData("text/plain", t.id);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>});</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>tile.addEventListener("click", () =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (tile.classList.contains("used")) return;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const firstEmpty = slots.querySelector(".slot:not(.filled)");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (firstEmpty) attemptPlaceTile(t.id, firstEmpty, box);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>});</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>pool.appendChild(tile);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>box.appendChild(pool);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>box.appendChild(slots);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>wordGroupsContainer.appendChild(box);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>setTimeout(() =&gt; speakCurrentWord(), 250);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function attemptPlaceTile(tileId, slot, box) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (slot.classList.contains("filled")) return;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const tile = document.getElementById(tileId);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (!tile || tile.classList.contains("used")) return;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// 限制只能放進同一組單字的空格，避免跨組誤判</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (!box.contains(tile)) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>currentMistakes++;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>slot.classList.add("wrong");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>mistakeInfo.textContent = `請放進同一組單字喔！（本題已錯 ${currentMistakes} 次，扣 ${currentMistakes} 分）`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>setTimeout(() =&gt; slot.classList.remove("wrong"), 380);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const chosen = tile.textContent.toLowerCase();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const expected = slot.dataset.expected;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (chosen === expected) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>slot.textContent = chosen;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>slot.classList.add("filled");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>tile.classList.add("used");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!box.querySelector(".slot:not(.filled)")) box.classList.add("done");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>checkQuestionComplete();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>} else {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>currentMistakes++;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>slot.classList.add("wrong");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>mistakeInfo.textContent = `放錯囉！（本題已錯 ${currentMistakes} 次，扣 ${currentMistakes} 分）`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>setTimeout(() =&gt; slot.classList.remove("wrong"), 380);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function checkQuestionComplete() {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (wordGroupsContainer.querySelector(".slot:not(.filled)")) return;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const item = quizItems[currentIndex];</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const earned = Math.max(0, maxScorePerQuestion - currentMistakes);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>totalScore += earned;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>roundResults.push({ word: item.word, meaning: item.meaning, mistakes: currentMistakes, earned });</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById("scoreBadge").textContent = `得分：${formatScore(totalScore)} / 100`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById("floatScore").textContent = `+${formatScore(earned)} 分`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById("floatWord").textContent = `${item.word}（${item.meaning}）`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const fb = document.getElementById("floatFeedback");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>fb.classList.add("show");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>speakCurrentWord();</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>setTimeout(() =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>fb.classList.remove("show");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>currentIndex++;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (currentIndex &lt; quizItems.length) renderQuestion();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>else finishQuiz();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}, 1150);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function formatScore(n) { return Number.isInteger(n) ? n : Number(n.toFixed(1)); }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function finishQuiz() {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const finalScore = Math.round(totalScore * 10) / 10;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById("finalScoreText").textContent = `${formatScore(finalScore)} 分`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById("resultMetaText").textContent =</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>`挑戰者：${currentPlayerName} ｜ 分類：${currentCategoryLabel} ｜ 共 ${quizItems.length} 題`;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById("resultTableBody").innerHTML = roundResults.map((r, i) =&gt; `</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;tr&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;td&gt;${i + 1}&lt;/td&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;td&gt;&lt;strong&gt;${r.word}&lt;/strong&gt;&lt;/td&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;td&gt;${r.meaning}&lt;/td&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;td&gt;${r.mistakes}&lt;/td&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;td&gt;${formatScore(r.earned)}&lt;/td&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/tr&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>`).join("");</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>saveHistoryRecord({</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>datetime: getFormattedNow(),</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>name: currentPlayerName,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>category: currentCategoryLabel,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>count: quizItems.length,</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>score: formatScore(finalScore)</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>showScreen(resultScreen);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function getFormattedNow() {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const d = new Date(), p = n =&gt; String(n).padStart(2, "0");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function getHistory() {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>try { return JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]"); } catch { return []; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function saveHistoryRecord(record) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const list = getHistory();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>list.unshift(record);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(list));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function openHistoryModal() {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const list = getHistory();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>historyTableBody.innerHTML = list.length</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>? list.map(r =&gt; `&lt;tr&gt;&lt;td&gt;${r.datetime}&lt;/td&gt;&lt;td&gt;&lt;strong&gt;${r.name}&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;${r.category}&lt;/td&gt;&lt;td&gt;${r.count} 題&lt;/td&gt;&lt;td&gt;&lt;strong&gt;${r.score}&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;`).join("")</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>: `&lt;tr&gt;&lt;td colspan="5" style="text-align:center;color:var(--muted);"&gt;目前尚無成績紀錄&lt;/td&gt;&lt;/tr&gt;`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>historyModal.classList.add("open");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function exportHistoryCsv() {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const list = getHistory();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (!list.length) return alert("目前沒有紀錄可以匯出。");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const csv = "\uFEFF日期時間,名稱,分類,題數,分數\n" +</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>list.map(r =&gt; `"${r.datetime}","${r.name}","${r.category}",${r.count},${r.score}`).join("\n");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const url = URL.createObjectURL(blob);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const a = document.createElement("a");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>a.href = url;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>a.download = `拼字練習成績紀錄_${getFormattedNow().slice(0,10)}.csv`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>a.click();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>URL.revokeObjectURL(url);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>groupSelect.addEventListener("change", populateCategories);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("loadCsvBtn").addEventListener("click", () =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const url = csvUrlInput.value.trim();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (!url) return alert("請先貼上 CSV 網址");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>loadCsvFromUrl(url);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("resetDefaultBtn").addEventListener("click", () =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>localStorage.removeItem(STORAGE_CSV_KEY);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>csvUrlInput.value = "";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>vocabList = [...DEFAULT_VOCAB];</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>populateGroupAndCategories();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>csvStatus.textContent = "目前使用：內建題庫（KW2 + TH1）";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("startBtn").addEventListener("click", startQuiz);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("backHomeBtn").addEventListener("click", () =&gt; showScreen(startScreen));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("homeFromResultBtn").addEventListener("click", () =&gt; showScreen(startScreen));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("retryBtn").addEventListener("click", startQuiz);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("speakBtn").addEventListener("click", speakCurrentWord);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>hintCard.addEventListener("click", speakCurrentWord);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("fullscreenBtn").addEventListener("click", () =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>else document.exitFullscreen?.();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("openHistoryBtnStart").addEventListener("click", openHistoryModal);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("openHistoryBtnResult").addEventListener("click", openHistoryModal);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("closeHistoryBtn").addEventListener("click", () =&gt; historyModal.classList.remove("open"));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("clearHistoryBtn").addEventListener("click", () =&gt; {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (confirm("確定要清除所有成績紀錄嗎？")) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>localStorage.removeItem(STORAGE_HISTORY_KEY);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>openHistoryModal();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById("exportHistoryBtn").addEventListener("click", exportHistoryCsv);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>init();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+  <div class="container">
+    <!-- 首頁 -->
+    <div id="startScreen" class="screen active">
+      <h1>英文單字拼字互動練習</h1>
+      <p class="subtitle">支援 KW2（16 小類）與 TH1（9 小類）雙層分類、多字分組拆拼與成績紀錄</p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="playerNameInput">挑戰者名稱</label>
+          <input type="text" id="playerNameInput" placeholder="例如：小明" />
+        </div>
+        <div class="form-group">
+          <label for="groupSelect">選擇大類</label>
+          <select id="groupSelect"></select>
+        </div>
+        <div class="form-group">
+          <label for="categorySelect">選擇小類</label>
+          <select id="categorySelect"></select>
+        </div>
+        <div class="form-group">
+          <label for="countSelect">選擇題數</label>
+          <select id="countSelect">
+            <option value="10">10 題（每題 10 分）</option>
+            <option value="20">20 題（每題 5 分）</option>
+            <option value="all">全部題目</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="csv-box">
+        <label for="csvUrlInput">Google Sheets CSV 題庫網址（選填，需含 id,group,category,word,meaning,image_url,audio_url）</label>
+        <div class="csv-row">
+          <input type="url" id="csvUrlInput" placeholder="貼上發布到網路的 .csv 網址..." />
+          <button class="btn btn-secondary" id="loadCsvBtn">載入題庫</button>
+          <button class="btn btn-secondary" id="resetDefaultBtn">重設內建</button>
+        </div>
+        <div id="csvStatus" class="status-msg">目前使用：內建題庫（KW2 + TH1）</div>
+      </div>
+
+      <div class="actions-center">
+        <button class="btn btn-primary" id="startBtn">開始測驗</button>
+        <button class="btn btn-secondary" id="openHistoryBtnStart">查看成績紀錄</button>
+      </div>
+    </div>
+
+    <!-- 作答頁 -->
+    <div id="quizScreen" class="screen">
+      <div class="top-bar">
+        <div class="badge" id="progressBadge">第 1 題・共 10 題</div>
+        <div class="badge badge-score" id="scoreBadge">得分：0 / 100</div>
+        <div class="badge" id="playerBadge">挑戰者：訪客</div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="hint-card" id="hintCard" title="點擊重新發音">
+          <div id="hintContent"></div>
+          <div class="hint-speak-tip">🔊 點擊卡片重新發音</div>
+        </div>
+
+        <div>
+          <div class="word-groups" id="wordGroupsContainer"></div>
+          <div id="mistakeInfo" style="margin-top:10px; font-size:0.92rem; color:var(--muted); min-height:22px; text-align:center;"></div>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <button class="btn btn-secondary" id="backHomeBtn">回首頁</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-secondary" id="speakBtn">🔊 再聽一次</button>
+          <button class="btn btn-secondary" id="fullscreenBtn">⛶ 全螢幕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 結算頁 -->
+    <div id="resultScreen" class="screen">
+      <h2>測驗完成！</h2>
+      <div class="score-big" id="finalScoreText">100 分</div>
+      <p class="subtitle" id="resultMetaText"></p>
+
+      <div class="actions-center">
+        <button class="btn btn-primary" id="retryBtn">再測一次</button>
+        <button class="btn btn-secondary" id="homeFromResultBtn">回首頁</button>
+        <button class="btn btn-secondary" id="openHistoryBtnResult">查看成績紀錄</button>
+      </div>
+
+      <h3 style="margin-top:22px; text-align:left;">本回合明細</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>單字／片語</th><th>中文</th><th>錯誤次數</th><th>得分</th></tr>
+          </thead>
+          <tbody id="resultTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="floatFeedback" class="float-feedback">
+    <div id="floatScore">+10 分</div>
+    <div class="float-sub" id="floatWord"></div>
+  </div>
+
+  <div id="historyModal" class="modal-backdrop">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="margin:0;">成績紀錄</h2>
+        <button class="btn btn-secondary" id="closeHistoryBtn" style="padding:6px 12px;">關閉</button>
+      </div>
+      <div class="modal-body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>日期時間</th><th>名稱</th><th>分類</th><th>題數</th><th>分數</th></tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <button class="btn btn-danger" id="clearHistoryBtn">清除所有紀錄</button>
+        <button class="btn btn-success" id="exportHistoryBtn">匯出 CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 內建題庫：KW2（原 16 小類）+ TH1（Unit 1～Unit 9）
+    const KW2_VOCAB = [
+      ["T001","Things","ball","球"],["T002","Things","basketball","籃球"],["T003","Things","bed","床"],["T004","Things","block","積木"],["T005","Things","board","板子"],["T006","Things","book","書"],["T007","Things","book bag","書包"],["T008","Things","CD player","CD 隨身聽／音響"],["T009","Things","chair","椅子"],["T010","Things","clock","時鐘"],["T011","Things","computer","電腦"],["T012","Things","crayon","蠟筆"],["T013","Things","desk","書桌"],["T014","Things","doll","娃娃"],["T015","Things","eraser","橡皮擦"],["T016","Things","kite","風箏"],["T017","Things","marker","麥克筆／奇異筆"],["T018","Things","notebook","筆記本"],["T019","Things","pen","原子筆"],["T020","Things","pencil","鉛筆"],["T021","Things","pencil box","鉛筆盒"],["T022","Things","phone","電話"],["T023","Things","telephone","電話"],["T024","Things","poster","海報"],["T025","Things","puzzle","拼圖"],["T026","Things","robot","機器人"],["T027","Things","ruler","尺"],["T028","Things","table","桌子"],["T029","Things","toy car","玩具車"],["T030","Things","TV","電視"],["T031","Things","television","電視"],["T032","Things","yo-yo","溜溜球"],
+      ["A001","Animals","bear","熊"],["A002","Animals","bird","鳥"],["A003","Animals","cat","貓"],["A004","Animals","chicken","雞"],["A005","Animals","cow","乳牛"],["A006","Animals","dog","狗"],["A007","Animals","duck","鴨子"],["A008","Animals","elephant","大象"],["A009","Animals","fox","狐狸"],["A010","Animals","frog","青蛙"],["A011","Animals","goat","山羊"],["A012","Animals","goose","鵝"],["A013","Animals","hippo","河馬"],["A014","Animals","horse","馬"],["A015","Animals","koala","無尾熊"],["A016","Animals","lion","獅子"],["A017","Animals","panda","熊貓"],["A018","Animals","pig","豬"],["A019","Animals","rabbit","兔子"],["A020","Animals","rat","老鼠"],["A021","Animals","snake","蛇"],["A022","Animals","tiger","老虎"],["A023","Animals","turtle","烏龜"],["A024","Animals","zebra","斑馬"],
+      ["B001","Body","arm","手臂"],["B002","Body","ear","耳朵"],["B003","Body","eye","眼睛"],["B004","Body","hand","手"],["B005","Body","head","頭"],["B006","Body","leg","腿"],["B007","Body","mouth","嘴巴"],["B008","Body","nose","鼻子"],
+      ["J001","Jobs","artist","藝術家／畫家"],["J002","Jobs","bus driver","公車司機"],["J003","Jobs","cook","廚師"],["J004","Jobs","doctor","醫生"],["J005","Jobs","farmer","農夫"],["J006","Jobs","nurse","護理師／護士"],["J007","Jobs","student","學生"],["J008","Jobs","teacher","老師"],
+      ["C001","Clothes","jacket","外套"],["C002","Clothes","pants","長褲"],["C003","Clothes","shirt","襯衫"],["C004","Clothes","shoe","鞋子"],["C005","Clothes","shorts","短褲"],["C006","Clothes","skirt","裙子"],["C007","Clothes","sock","襪子"],["C008","Clothes","T-shirt","T恤"],
+      ["F001","Fruit","apple","蘋果"],["F002","Fruit","banana","香蕉"],["F003","Fruit","grape","葡萄"],["F004","Fruit","guava","芭樂"],["F005","Fruit","orange","柳橙／橘子"],["F006","Fruit","pear","水梨"],["F007","Fruit","pineapple","鳳梨"],["F008","Fruit","watermelon","西瓜"],
+      ["FM001","Family","aunt","阿姨／姑姑／伯母／嬸嬸"],["FM002","Family","brother","兄弟"],["FM003","Family","dad","爸爸"],["FM004","Family","father","父親"],["FM005","Family","grandma","奶奶／外婆"],["FM006","Family","grandpa","爺爺／外公"],["FM007","Family","mom","媽媽"],["FM008","Family","mother","母親"],["FM009","Family","sister","姊妹"],["FM010","Family","uncle","叔叔／伯父／舅舅"],
+      ["N001","Nature","cloud","雲"],["N002","Nature","flower","花"],["N003","Nature","mountain","山"],["N004","Nature","pond","池塘"],["N005","Nature","river","河流"],["N006","Nature","rock","石頭"],["N007","Nature","tree","樹"],
+      ["P001","Places","farm","農場"],["P002","Places","home","家"],["P003","Places","hospital","醫院"],["P004","Places","market","市場"],["P005","Places","park","公園"],["P006","Places","school","學校"],["P007","Places","toy shop","玩具店"],["P008","Places","zoo","動物園"],
+      ["R001","Rooms","bathroom","浴室"],["R002","Rooms","bedroom","臥室"],["R003","Rooms","dining room","餐廳"],["R004","Rooms","garden","花園"],["R005","Rooms","kitchen","廚房"],["R006","Rooms","living room","客廳"],["R007","Rooms","study","書房"],
+      ["AP001","Appearance","big","大的"],["AP002","Appearance","cool","酷的／涼爽的"],["AP003","Appearance","cute","可愛的"],["AP004","Appearance","fat","胖的"],["AP005","Appearance","heavy","重的"],["AP006","Appearance","light","輕的／明亮的"],["AP007","Appearance","long","長的"],["AP008","Appearance","new","新的"],["AP009","Appearance","old","舊的／老的"],["AP010","Appearance","pretty","漂亮的"],["AP011","Appearance","short","矮的／短的"],["AP012","Appearance","small","小的"],["AP013","Appearance","strong","強壯的"],["AP014","Appearance","tall","高的"],["AP015","Appearance","thin","瘦的／薄的"],
+      ["FL001","Feelings","angry","生氣的"],["FL002","Feelings","full","飽的"],["FL003","Feelings","happy","開心的"],["FL004","Feelings","hungry","餓的"],["FL005","Feelings","sad","難過的"],["FL006","Feelings","sick","生病的"],["FL007","Feelings","thirsty","口渴的"],["FL008","Feelings","tired","累的"],
+      ["CL001","Colors","black","黑色"],["CL002","Colors","blue","藍色"],["CL003","Colors","brown","棕色"],["CL004","Colors","gray","灰色"],["CL005","Colors","green","綠色"],["CL006","Colors","orange","橘色"],["CL007","Colors","pink","粉紅色"],["CL008","Colors","purple","紫色"],["CL009","Colors","red","紅色"],["CL010","Colors","white","白色"],["CL011","Colors","yellow","黃色"],
+      ["V001","Verbs","dance","跳舞"],["V002","Verbs","draw","畫畫"],["V003","Verbs","fly","飛"],["V004","Verbs","like","喜歡"],["V005","Verbs","play","玩"],["V006","Verbs","read","閱讀"],["V007","Verbs","see","看見"],["V008","Verbs","sing","唱歌"],["V009","Verbs","swim","游泳"],["V010","Verbs","touch","觸摸"],["V011","Verbs","write","寫字"],
+      ["PR001","Preposition","by","在……旁邊／搭乘"],["PR002","Preposition","in","在……裡面"],["PR003","Preposition","on","在……上面"],["PR004","Preposition","under","在……下面"],
+      ["AX001","Auxiliary","can","能夠／會"],["AX002","Auxiliary","do","做／助動詞"]
+    ].map(([id, category, word, meaning]) => ({ id, group: "KW2", category, word, meaning, image_url: "", audio_url: "" }));
+
+    const TH1_VOCAB = [
+      ["TH1_U1_01","Unit 1","dance","跳舞"],["TH1_U1_02","Unit 1","help me","幫助我"],["TH1_U1_03","Unit 1","hop","向前跳"],["TH1_U1_04","Unit 1","build a house","蓋房子"],["TH1_U1_05","Unit 1","skip","蹦蹦跳跳地走路"],["TH1_U1_06","Unit 1","read a book","看書"],["TH1_U1_07","Unit 1","walk","走路"],["TH1_U1_08","Unit 1","play tag","玩捉人遊戲"],["TH1_U1_09","Unit 1","sing","唱歌"],["TH1_U1_10","Unit 1","write your name","寫你的名字"],["TH1_U1_11","Unit 1","run","跑"],["TH1_U1_12","Unit 1","draw a fish","畫一條魚"],["TH1_U1_13","Unit 1","jump","跳躍"],["TH1_U1_14","Unit 1","climb a tree","爬樹"],["TH1_U1_15","Unit 1","swim","游泳"],["TH1_U1_16","Unit 1","fly a kite","放風箏"],
+      ["TH1_U2_01","Unit 2","pencil box","鉛筆盒"],["TH1_U2_02","Unit 2","on the desk","在書桌上"],["TH1_U2_03","Unit 2","homework","回家作業"],["TH1_U2_04","Unit 2","under the chair","在椅子下"],["TH1_U2_05","Unit 2","marker","彩色筆"],["TH1_U2_06","Unit 2","in my book bag","在我的書包裡"],["TH1_U2_07","Unit 2","pencil","鉛筆"],["TH1_U2_08","Unit 2","under the bed","在床下"],["TH1_U2_09","Unit 2","boy","男孩"],["TH1_U2_10","Unit 2","at home","在家裡"],["TH1_U2_11","Unit 2","at school","在學校"],["TH1_U2_12","Unit 2","teacher","老師"],["TH1_U2_13","Unit 2","in the park","在公園裡"],["TH1_U2_14","Unit 2","eraser","橡皮擦"],["TH1_U2_15","Unit 2","girl","女孩"],["TH1_U2_16","Unit 2","on the floor","在地板上"],
+      ["TH1_U3_01","Unit 3","geckos","壁虎"],["TH1_U3_02","Unit 3","the slow turtles","慢的烏龜"],["TH1_U3_03","Unit 3","snakes","蛇"],["TH1_U3_04","Unit 3","the ugly dogs","醜的狗"],["TH1_U3_05","Unit 3","ducks","鴨子"],["TH1_U3_06","Unit 3","the quick foxes","動作快的狐狸"],["TH1_U3_07","Unit 3","lions","獅子"],["TH1_U3_08","Unit 3","the fat rabbits","胖的兔子"],["TH1_U3_09","Unit 3","birds","鳥"],["TH1_U3_10","Unit 3","the thin monkeys","瘦的猴子"],["TH1_U3_11","Unit 3","frogs","青蛙"],["TH1_U3_12","Unit 3","the clean cats","乾淨的貓"],["TH1_U3_13","Unit 3","bees","蜜蜂"],["TH1_U3_14","Unit 3","the cute mice","可愛的老鼠"],["TH1_U3_15","Unit 3","the cute mouse","可愛的老鼠"],["TH1_U3_16","Unit 3","zebras","斑馬"],["TH1_U3_17","Unit 3","the dirty pigs","髒兮兮的豬"],
+      ["TH1_U4_01","Unit 4","mad","生氣的"],["TH1_U4_02","Unit 4","scared","害怕的"],["TH1_U4_03","Unit 4","brave","勇敢的"],["TH1_U4_04","Unit 4","strong","強壯的"],["TH1_U4_05","Unit 4","the tired teacher","疲倦的老師"],["TH1_U4_06","Unit 4","the tall girl","高的女孩"],["TH1_U4_07","Unit 4","the handsome man","英俊的男人"],["TH1_U4_08","Unit 4","the big student","身材高大的學生"],["TH1_U4_09","Unit 4","sick","生病的"],["TH1_U4_10","Unit 4","the pretty woman","漂亮的女人"],["TH1_U4_11","Unit 4","hungry","餓的"],["TH1_U4_12","Unit 4","the little kid","小孩"],["TH1_U4_13","Unit 4","smart","聰明的"],["TH1_U4_14","Unit 4","the short boy","矮的男孩"],["TH1_U4_15","Unit 4","sad","傷心的"],["TH1_U4_16","Unit 4","the happy baby","開心的嬰兒"],
+      ["TH1_U5_01","Unit 5","do your homework","做作業"],["TH1_U5_02","Unit 5","in the morning","在早上"],["TH1_U5_03","Unit 5","take a nap","打盹／小睡"],["TH1_U5_04","Unit 5","in the afternoon","在下午"],["TH1_U5_05","Unit 5","drink juice","喝果汁"],["TH1_U5_06","Unit 5","sweep the floor","掃地"],["TH1_U5_07","Unit 5","play video games","玩電視遊樂器"],["TH1_U5_08","Unit 5","at night","在夜晚"],["TH1_U5_09","Unit 5","eat fruit","吃水果"],["TH1_U5_10","Unit 5","watch TV","看電視"],["TH1_U5_11","Unit 5","take a shower","淋浴"],["TH1_U5_12","Unit 5","go to school","去上學"],["TH1_U5_13","Unit 5","wash your face","洗臉"],["TH1_U5_14","Unit 5","study English","唸英文"],["TH1_U5_15","Unit 5","brush your teeth","刷牙"],["TH1_U5_16","Unit 5","clean your room","打掃房間"],
+      ["TH1_U6_01","Unit 6","an orange","一個柳橙"],["TH1_U6_02","Unit 6","a wax apple","一個蓮霧"],["TH1_U6_03","Unit 6","a papaya","一個木瓜"],["TH1_U6_04","Unit 6","a mango","一個芒果"],["TH1_U6_05","Unit 6","an apple","一個蘋果"],["TH1_U6_06","Unit 6","some grapes","一些葡萄"],["TH1_U6_07","Unit 6","a pear","一個西洋梨"],["TH1_U6_08","Unit 6","a pineapple","一個鳳梨"],["TH1_U6_09","Unit 6","a watermelon","一個西瓜"],["TH1_U6_10","Unit 6","some strawberries","一些草莓"],["TH1_U6_11","Unit 6","a banana","一根香蕉"],["TH1_U6_12","Unit 6","a star fruit","一個楊桃"],["TH1_U6_13","Unit 6","a guava","一個芭樂"],["TH1_U6_14","Unit 6","a lemon","一個檸檬"],["TH1_U6_15","Unit 6","a peach","一個桃子"],["TH1_U6_16","Unit 6","a Chinese pear","一個水梨"],
+      ["TH1_U7_01","Unit 7","in the bookstore","在書店"],["TH1_U7_02","Unit 7","in the pet shop","在寵物店"],["TH1_U7_03","Unit 7","at the temple","在寺廟"],["TH1_U7_04","Unit 7","on the playground","在操場上"],["TH1_U7_05","Unit 7","rulers","尺"],["TH1_U7_06","Unit 7","spiders","蜘蛛"],["TH1_U7_07","Unit 7","candles","蠟燭"],["TH1_U7_08","Unit 7","jump ropes","跳繩"],["TH1_U7_09","Unit 7","boats","船"],["TH1_U7_10","Unit 7","balls","球"],["TH1_U7_11","Unit 7","flowers","花"],["TH1_U7_12","Unit 7","beetles","甲蟲"],["TH1_U7_13","Unit 7","in the swimming pool","在游泳池"],["TH1_U7_14","Unit 7","at the market","在市場"],["TH1_U7_15","Unit 7","on the sports field","在運動場上"],["TH1_U7_16","Unit 7","in the toy shop","在玩具店"],
+      ["TH1_U8_01","Unit 8","play cards","玩撲克牌"],["TH1_U8_02","Unit 8","play Go","下圍棋"],["TH1_U8_03","Unit 8","sing a song","唱歌"],["TH1_U8_04","Unit 8","paint a picture","畫圖"],["TH1_U8_05","Unit 8","Tuesday","星期二"],["TH1_U8_06","Unit 8","Thursday","星期四"],["TH1_U8_07","Unit 8","Friday","星期五"],["TH1_U8_08","Unit 8","every day","每天"],["TH1_U8_09","Unit 8","play the recorder","吹直笛"],["TH1_U8_10","Unit 8","ride a bicycle","騎腳踏車"],["TH1_U8_11","Unit 8","speak English","說英語"],["TH1_U8_12","Unit 8","do a magic trick","變魔術"],["TH1_U8_13","Unit 8","Sunday","星期天"],["TH1_U8_14","Unit 8","Monday","星期一"],["TH1_U8_15","Unit 8","Wednesday","星期三"],["TH1_U8_16","Unit 8","Saturday","星期六"],
+      ["TH1_U9_01","Unit 9","old","舊的／老的"],["TH1_U9_02","Unit 9","purple","紫色的"],["TH1_U9_03","Unit 9","green","綠色的"],["TH1_U9_04","Unit 9","white","白色的"],["TH1_U9_05","Unit 9","red","紅色的"],["TH1_U9_06","Unit 9","black","黑色的"],["TH1_U9_07","Unit 9","blue","藍色的"],["TH1_U9_08","Unit 9","gray","灰色的"],["TH1_U9_09","Unit 9","color","顏色"],["TH1_U9_10","Unit 9","brown","棕色的"],["TH1_U9_11","Unit 9","orange","橘色的"],["TH1_U9_12","Unit 9","silver","銀色的"],["TH1_U9_13","Unit 9","new","新的"],["TH1_U9_14","Unit 9","pink","粉紅色的"],["TH1_U9_15","Unit 9","yellow","黃色的"],["TH1_U9_16","Unit 9","gold","金色的"]
+    ].map(([id, category, word, meaning]) => ({ id, group: "TH1", category, word, meaning, image_url: "", audio_url: "" }));
+
+    const DEFAULT_VOCAB = [...KW2_VOCAB, ...TH1_VOCAB];
+    const STORAGE_CSV_KEY = "spelling_game_csv_url";
+    const STORAGE_NAME_KEY = "spelling_game_player_name";
+    const STORAGE_HISTORY_KEY = "spelling_game_history_v1";
+
+    let vocabList = [...DEFAULT_VOCAB];
+    let quizItems = [];
+    let currentIndex = 0;
+    let totalScore = 0;
+    let maxScorePerQuestion = 10;
+    let currentMistakes = 0;
+    let roundResults = [];
+    let currentPlayerName = "訪客";
+    let currentCategoryLabel = "全部";
+    let draggedTileId = null;
+
+    const startScreen = document.getElementById("startScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const playerNameInput = document.getElementById("playerNameInput");
+    const groupSelect = document.getElementById("groupSelect");
+    const categorySelect = document.getElementById("categorySelect");
+    const countSelect = document.getElementById("countSelect");
+    const csvUrlInput = document.getElementById("csvUrlInput");
+    const csvStatus = document.getElementById("csvStatus");
+    const hintCard = document.getElementById("hintCard");
+    const hintContent = document.getElementById("hintContent");
+    const wordGroupsContainer = document.getElementById("wordGroupsContainer");
+    const mistakeInfo = document.getElementById("mistakeInfo");
+    const historyModal = document.getElementById("historyModal");
+    const historyTableBody = document.getElementById("historyTableBody");
+
+    function init() {
+      const savedName = localStorage.getItem(STORAGE_NAME_KEY);
+      if (savedName) playerNameInput.value = savedName;
+      const savedUrl = localStorage.getItem(STORAGE_CSV_KEY);
+      if (savedUrl) {
+        csvUrlInput.value = savedUrl;
+        loadCsvFromUrl(savedUrl);
+      } else {
+        populateGroupAndCategories();
+      }
+    }
+
+    function populateGroupAndCategories() {
+      const groups = Array.from(new Set(vocabList.map(v => v.group || "未分類")));
+      groupSelect.innerHTML = `<option value="ALL">全部大類（${vocabList.length} 題）</option>`;
+      groups.forEach(g => {
+        const cnt = vocabList.filter(v => (v.group || "未分類") === g).length;
+        groupSelect.innerHTML += `<option value="${g}">${g}（${cnt} 題）</option>`;
+      });
+      populateCategories();
+    }
+
+    function populateCategories() {
+      const g = groupSelect.value;
+      const pool = g === "ALL" ? vocabList : vocabList.filter(v => (v.group || "未分類") === g);
+      const cats = Array.from(new Set(pool.map(v => v.category).filter(Boolean)));
+      categorySelect.innerHTML = `<option value="ALL">全部小類（${pool.length} 題）</option>`;
+      cats.forEach(c => {
+        const cnt = pool.filter(v => v.category === c).length;
+        categorySelect.innerHTML += `<option value="${c}">${c}（${cnt} 題）</option>`;
+      });
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+        else if (ch === '"') { inQuotes = !inQuotes; }
+        else if (ch === ',' && !inQuotes) { row.push(cell.trim()); cell = ""; }
+        else if ((ch === '\r' || ch === '\n') && !inQuotes) {
+          if (ch === '\r' && next === '\n') i++;
+          row.push(cell.trim());
+          if (row.some(c => c !== "")) rows.push(row);
+          row = []; cell = "";
+        } else { cell += ch; }
+      }
+      if (cell.length || row.length) { row.push(cell.trim()); if (row.some(c => c !== "")) rows.push(row); }
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.toLowerCase());
+      return rows.slice(1).map((r, idx) => {
+        const o = {};
+        headers.forEach((h, i) => o[h] = r[i] || "");
+        return {
+          id: o.id || `C${idx + 1}`,
+          group: o.group || "未分類",
+          category: o.category || "未分類",
+          word: (o.word || "").trim(),
+          meaning: o.meaning || "",
+          image_url: o.image_url || "",
+          audio_url: o.audio_url || ""
+        };
+      }).filter(v => v.word !== "");
+    }
+
+    async function loadCsvFromUrl(url) {
+      csvStatus.textContent = "載入題庫中...";
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("網路回應異常");
+        const parsed = parseCSV(await res.text());
+        if (!parsed.length) throw new Error("CSV 無有效單字");
+        vocabList = parsed;
+        localStorage.setItem(STORAGE_CSV_KEY, url);
+        populateGroupAndCategories();
+        csvStatus.textContent = `已載入外部題庫（共 ${vocabList.length} 筆單字）`;
+      } catch (err) {
+        csvStatus.textContent = `載入失敗，已改用內建題庫（${err.message}）`;
+        vocabList = [...DEFAULT_VOCAB];
+        populateGroupAndCategories();
+      }
+    }
+
+    function showScreen(screen) {
+      [startScreen, quizScreen, resultScreen].forEach(s => s.classList.remove("active"));
+      screen.classList.add("active");
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function speakCurrentWord() {
+      const item = quizItems[currentIndex];
+      if (!item) return;
+      if (item.audio_url) {
+        new Audio(item.audio_url).play().catch(() => ttsSpeak(item.word));
+      } else {
+        ttsSpeak(item.word);
+      }
+    }
+
+    function ttsSpeak(word) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = "en-US";
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    }
+
+    function startQuiz() {
+      currentPlayerName = playerNameInput.value.trim() || "訪客";
+      localStorage.setItem(STORAGE_NAME_KEY, currentPlayerName);
+
+      const g = groupSelect.value;
+      const c = categorySelect.value;
+      let pool = vocabList.filter(v =>
+        (g === "ALL" || (v.group || "未分類") === g) &&
+        (c === "ALL" || v.category === c)
+      );
+      if (!pool.length) return alert("此分類沒有題目！");
+
+      currentCategoryLabel = g === "ALL"
+        ? (c === "ALL" ? "全部" : c)
+        : (c === "ALL" ? `${g} / 全部` : `${g} / ${c}`);
+
+      pool = shuffle(pool);
+      const countVal = countSelect.value;
+      if (countVal !== "all") pool = pool.slice(0, Math.min(parseInt(countVal, 10), pool.length));
+
+      quizItems = pool;
+      currentIndex = 0;
+      totalScore = 0;
+      maxScorePerQuestion = 100 / quizItems.length;
+      roundResults = [];
+
+      document.getElementById("playerBadge").textContent = `挑戰者：${currentPlayerName}`;
+      showScreen(quizScreen);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = quizItems[currentIndex];
+      currentMistakes = 0;
+      document.getElementById("progressBadge").textContent = `第 ${currentIndex + 1} 題・共 ${quizItems.length} 題`;
+      document.getElementById("scoreBadge").textContent = `得分：${formatScore(totalScore)} / 100`;
+      mistakeInfo.textContent = "";
+
+      hintContent.innerHTML = item.image_url
+        ? `<img src="${item.image_url}" alt="${item.meaning}" style="max-width:100%;max-height:190px;border-radius:12px;" />`
+        : `<div class="hint-meaning">${item.meaning || "（聽音拼字）"}</div><div class="hint-category">${item.group}・${item.category}</div>`;
+
+      // 依空白拆成多組單字（例如 2 個字或 3 個字各自獨立拆選）
+      const words = item.word.trim().split(/\s+/);
+      wordGroupsContainer.innerHTML = "";
+
+      words.forEach((w, gIdx) => {
+        const box = document.createElement("div");
+        box.className = "word-group-box";
+        box.dataset.groupIndex = gIdx;
+
+        const pool = document.createElement("div");
+        pool.className = "pool-container";
+
+        const slots = document.createElement("div");
+        slots.className = "slots-container";
+
+        const playable = [];
+        [...w].forEach((ch, idx) => {
+          const slot = document.createElement("div");
+          slot.className = "slot";
+          slot.dataset.expected = ch.toLowerCase();
+
+          if (ch === "-") {
+            slot.classList.add("prefilled", "filled");
+            slot.textContent = "-";
+          } else {
+            playable.push({ id: `t_${currentIndex}_${gIdx}_${idx}`, char: ch.toLowerCase() });
+            slot.addEventListener("dragover", e => {
+              if (!slot.classList.contains("filled")) { e.preventDefault(); slot.classList.add("drag-over"); }
+            });
+            slot.addEventListener("dragleave", () => slot.classList.remove("drag-over"));
+            slot.addEventListener("drop", e => {
+              e.preventDefault();
+              slot.classList.remove("drag-over");
+              const tileId = e.dataTransfer.getData("text/plain") || draggedTileId;
+              if (tileId) attemptPlaceTile(tileId, slot, box);
+            });
+          }
+          slots.appendChild(slot);
+        });
+
+        shuffle(playable).forEach(t => {
+          const tile = document.createElement("div");
+          tile.className = "tile";
+          tile.id = t.id;
+          tile.textContent = t.char;
+          tile.draggable = true;
+
+          tile.addEventListener("dragstart", e => {
+            draggedTileId = t.id;
+            e.dataTransfer.setData("text/plain", t.id);
+          });
+
+          tile.addEventListener("click", () => {
+            if (tile.classList.contains("used")) return;
+            const firstEmpty = slots.querySelector(".slot:not(.filled)");
+            if (firstEmpty) attemptPlaceTile(t.id, firstEmpty, box);
+          });
+
+          pool.appendChild(tile);
+        });
+
+        box.appendChild(pool);
+        box.appendChild(slots);
+        wordGroupsContainer.appendChild(box);
+      });
+
+      setTimeout(() => speakCurrentWord(), 250);
+    }
+
+    function attemptPlaceTile(tileId, slot, box) {
+      if (slot.classList.contains("filled")) return;
+      const tile = document.getElementById(tileId);
+      if (!tile || tile.classList.contains("used")) return;
+
+      // 限制只能放進同一組單字的空格，避免跨組誤判
+      if (!box.contains(tile)) {
+        currentMistakes++;
+        slot.classList.add("wrong");
+        mistakeInfo.textContent = `請放進同一組單字喔！（本題已錯 ${currentMistakes} 次，扣 ${currentMistakes} 分）`;
+        setTimeout(() => slot.classList.remove("wrong"), 380);
+        return;
+      }
+
+      const chosen = tile.textContent.toLowerCase();
+      const expected = slot.dataset.expected;
+
+      if (chosen === expected) {
+        slot.textContent = chosen;
+        slot.classList.add("filled");
+        tile.classList.add("used");
+        if (!box.querySelector(".slot:not(.filled)")) box.classList.add("done");
+        checkQuestionComplete();
+      } else {
+        currentMistakes++;
+        slot.classList.add("wrong");
+        mistakeInfo.textContent = `放錯囉！（本題已錯 ${currentMistakes} 次，扣 ${currentMistakes} 分）`;
+        setTimeout(() => slot.classList.remove("wrong"), 380);
+      }
+    }
+
+    function checkQuestionComplete() {
+      if (wordGroupsContainer.querySelector(".slot:not(.filled)")) return;
+
+      const item = quizItems[currentIndex];
+      const earned = Math.max(0, maxScorePerQuestion - currentMistakes);
+      totalScore += earned;
+      roundResults.push({ word: item.word, meaning: item.meaning, mistakes: currentMistakes, earned });
+
+      document.getElementById("scoreBadge").textContent = `得分：${formatScore(totalScore)} / 100`;
+      document.getElementById("floatScore").textContent = `+${formatScore(earned)} 分`;
+      document.getElementById("floatWord").textContent = `${item.word}（${item.meaning}）`;
+      const fb = document.getElementById("floatFeedback");
+      fb.classList.add("show");
+      speakCurrentWord();
+
+      setTimeout(() => {
+        fb.classList.remove("show");
+        currentIndex++;
+        if (currentIndex < quizItems.length) renderQuestion();
+        else finishQuiz();
+      }, 1150);
+    }
+
+    function formatScore(n) { return Number.isInteger(n) ? n : Number(n.toFixed(1)); }
+
+    function finishQuiz() {
+      const finalScore = Math.round(totalScore * 10) / 10;
+      document.getElementById("finalScoreText").textContent = `${formatScore(finalScore)} 分`;
+      document.getElementById("resultMetaText").textContent =
+        `挑戰者：${currentPlayerName} ｜ 分類：${currentCategoryLabel} ｜ 共 ${quizItems.length} 題`;
+
+      document.getElementById("resultTableBody").innerHTML = roundResults.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${r.word}</strong></td>
+          <td>${r.meaning}</td>
+          <td>${r.mistakes}</td>
+          <td>${formatScore(r.earned)}</td>
+        </tr>
+      `).join("");
+
+      saveHistoryRecord({
+        datetime: getFormattedNow(),
+        name: currentPlayerName,
+        category: currentCategoryLabel,
+        count: quizItems.length,
+        score: formatScore(finalScore)
+      });
+      showScreen(resultScreen);
+    }
+
+    function getFormattedNow() {
+      const d = new Date(), p = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    }
+
+    function getHistory() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]"); } catch { return []; }
+    }
+
+    function saveHistoryRecord(record) {
+      const list = getHistory();
+      list.unshift(record);
+      localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(list));
+    }
+
+    function openHistoryModal() {
+      const list = getHistory();
+      historyTableBody.innerHTML = list.length
+        ? list.map(r => `<tr><td>${r.datetime}</td><td><strong>${r.name}</strong></td><td>${r.category}</td><td>${r.count} 題</td><td><strong>${r.score}</strong></td></tr>`).join("")
+        : `<tr><td colspan="5" style="text-align:center;color:var(--muted);">目前尚無成績紀錄</td></tr>`;
+      historyModal.classList.add("open");
+    }
+
+    function exportHistoryCsv() {
+      const list = getHistory();
+      if (!list.length) return alert("目前沒有紀錄可以匯出。");
+      const csv = "\uFEFF日期時間,名稱,分類,題數,分數\n" +
+        list.map(r => `"${r.datetime}","${r.name}","${r.category}",${r.count},${r.score}`).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `拼字練習成績紀錄_${getFormattedNow().slice(0,10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    groupSelect.addEventListener("change", populateCategories);
+    document.getElementById("loadCsvBtn").addEventListener("click", () => {
+      const url = csvUrlInput.value.trim();
+      if (!url) return alert("請先貼上 CSV 網址");
+      loadCsvFromUrl(url);
+    });
+    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_CSV_KEY);
+      csvUrlInput.value = "";
+      vocabList = [...DEFAULT_VOCAB];
+      populateGroupAndCategories();
+      csvStatus.textContent = "目前使用：內建題庫（KW2 + TH1）";
+    });
+    document.getElementById("startBtn").addEventListener("click", startQuiz);
+    document.getElementById("backHomeBtn").addEventListener("click", () => showScreen(startScreen));
+    document.getElementById("homeFromResultBtn").addEventListener("click", () => showScreen(startScreen));
+    document.getElementById("retryBtn").addEventListener("click", startQuiz);
+    document.getElementById("speakBtn").addEventListener("click", speakCurrentWord);
+    hintCard.addEventListener("click", speakCurrentWord);
+    document.getElementById("fullscreenBtn").addEventListener("click", () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+    document.getElementById("openHistoryBtnStart").addEventListener("click", openHistoryModal);
+    document.getElementById("openHistoryBtnResult").addEventListener("click", openHistoryModal);
+    document.getElementById("closeHistoryBtn").addEventListener("click", () => historyModal.classList.remove("open"));
+    document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+      if (confirm("確定要清除所有成績紀錄嗎？")) {
+        localStorage.removeItem(STORAGE_HISTORY_KEY);
+        openHistoryModal();
+      }
+    });
+    document.getElementById("exportHistoryBtn").addEventListener("click", exportHistoryCsv);
+
+    init();
+  </script>
 </body>
 </html>
